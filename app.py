@@ -1807,9 +1807,11 @@ def render_walls_tab():
         ("Reo Rate (kg/m³)", reo_rate if reo_rate > 0 else "Not used"),
         ("Additional Steel Reinforcement (kg)", extra_steel_kg if extra_steel_kg > 0 else "Not used"),
     ] + _wall_section_rows + [
-        _dowel_row,
         ("Total Steel Weight (kg)", round(total_steel_weight, 2)),
         ("Total Steel per m² (kg/m²)", round(total_steel_weight_m2, 2)),
+
+        (">>> CONNECTIONS", ""),
+        _dowel_row,
 
         (">>> WASTE FACTORS APPLIED", ""),
         ("Waste % applied to", waste_summary),
@@ -1968,8 +1970,8 @@ def render_walls_tab():
                         <tbody>
                             <tr>
                                 <td style="text-align:left; padding: 6px;">Reo Rate</td>
-                                <td style="text-align:right; padding: 6px;">{reo_rate_m2:.2f}</td>
-                                <td style="text-align:right; padding: 6px;">{reo_rate_total:.2f}</td>
+                                <td style="text-align:right; padding: 6px;">{(reo_rate_m2 * (1 + waste_reo_rate / 100)):.2f}</td>
+                                <td style="text-align:right; padding: 6px;">{(reo_rate_total * (1 + waste_reo_rate / 100)):.2f}</td>
                             </tr>
                             <tr>
                                 <td style="text-align:left; padding: 6px;">Bars (H+V)</td>
@@ -1983,8 +1985,13 @@ def render_walls_tab():
                             </tr>
                             <tr>
                                 <td style="text-align:left; padding: 6px;">Trimer Bar</td>
-                                <td style="text-align:right; padding: 6px;">{trimer_bar_m2:.2f}</td>
+                                <td style="text-align:right; padding: 6px;">{(trimer_bar_m2 * (1 + waste_trimmer / 100)):.2f}</td>
                                 <td style="text-align:right; padding: 6px;">{(trimer_bar_total * (1 + waste_trimmer / 100)):.2f}</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align:left; padding: 6px;">U-Bar</td>
+                                <td style="text-align:right; padding: 6px;">{(u_bar_m2 * (1 + waste_u_bar / 100)):.2f}</td>
+                                <td style="text-align:right; padding: 6px;">{(u_bar_total * (1 + waste_u_bar / 100)):.2f}</td>
                             </tr>
                             <tr>
                                 <td style="text-align:left; padding: 6px;">Additional Reinforcement</td>
